@@ -4,4 +4,6 @@ Before to use the SOO, you need to configure it using the [configuration guide](
 
 The software can be run directly as indicated [here](usage).
 
-SOO contains a test suite that can be used to test it, it is described [here](Test-suite)
+SOO contains a [test suite](Test-suite) that can be used to test it.
+
+Finally in this page you can find a [tutorial](Tutorial), which explain how to install, configure, deploy through docker and then run using the [CPSwarm Launcher](https://github.com/cpswarm/launcher).
