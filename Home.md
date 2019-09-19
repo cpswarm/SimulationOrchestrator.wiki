@@ -4,4 +4,4 @@ Before to use the SOO, you need to configure it using the [configuration guide](
 
 The software can be run directly as indicated [here](usage).
 
-SOO contains a test suite that can be used to test it, it is described [here](test suite)
+SOO contains a test suite that can be used to test it, it is described [here](Test-suite)
