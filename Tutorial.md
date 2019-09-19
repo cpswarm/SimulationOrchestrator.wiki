@@ -117,3 +117,5 @@ CMD ["--id", "emergency_exit", "--dim", "2d", "--max", "8", "--opt", "--src", "/
 ```
 
 In this way, it will be possible to pass to the SOO all the required parameters
+
+The docker container then will be launchable using the [CPSwarm Launcher](https://github.com/cpswarm/Launcher)
