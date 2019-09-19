@@ -16,4 +16,6 @@ the requirements.
 
 Thhis figure shows the network-based architecture consisting of the components SOO, broker, OT, and Simulation Servers (SS)s. 
 
+![architecture](https://user-images.githubusercontent.com/1467335/65261923-88ee0680-db09-11e9-9a8a-5cc5683b11b9.png)
+
 
