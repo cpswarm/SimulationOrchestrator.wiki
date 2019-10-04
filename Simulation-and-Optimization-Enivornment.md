@@ -18,3 +18,7 @@ Thhis figure shows the network-based architecture consisting of the components S
 
 ![architecture](https://user-images.githubusercontent.com/1467335/65261923-88ee0680-db09-11e9-9a8a-5cc5683b11b9.png)
 
+
+
+The Simulation Managers can be installed directly run on the Simulation Servers or they can be deployed automatically using the SOO and its [Kubernetes](https://kubernetes.io/) integration. Once that the Simulation and Optimization Environment is setup, it is possible to start an Optimization/Simulation task. For monitoring the optimization, the Simulation Managers can be configured to public the results of each simulation on one MQTT server, in this way, it is possible to simply integrate this with a dashboard, i.e. [Thingsboard](https://thingsboard.io/) that allow monitoring the optimization process. Follow [this guide](thingsboard) for Thingsboard integration.
+
