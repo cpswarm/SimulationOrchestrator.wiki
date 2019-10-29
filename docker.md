@@ -1,6 +1,6 @@
 # How to install Docker on Linux
 
-## 1. Setting up
+## Setting up
 
 ### Create a Docker Hub account
 
