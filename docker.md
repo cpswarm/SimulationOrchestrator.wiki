@@ -1,13 +1,5 @@
 # How to install Docker on Linux
 
-## Setting up
-
-### Create a Docker Hub account
-
-This will allow you to use the pre-made CPSwarm Docker images.
-
-Visit [https:/hub.docker.com/signup](https://hub.docker.com/signup), create an account and send your Docker ID to davide.conzon@linksfoundation.com so he can add you to the CPSwarm organisation.
-
 ### Install Docker Engine
 
 As it may already available, test to see if Docker is installed on your system:
