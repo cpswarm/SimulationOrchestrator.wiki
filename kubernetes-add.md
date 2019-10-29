@@ -2,7 +2,9 @@
 
 After have created a Kubernetes cluster (see [here](kubernets-setup)), you can add a machine to the cluster in this way:
 
+## Requirement
 
+- A container runtime (like Docker) installed on each machine. If you don't have it, follow this [guide](docker) to install it.
 
 as sudo
 
