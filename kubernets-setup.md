@@ -1,5 +1,3 @@
-# Kubernetes
-
 The complete Kubernetes documentation can be found [here](https://kubernetes.io/docs/home/?path=users&persona=app-developer&level=foundational).
 
 # How to setup a kubernetes cluster on multiple machines 
