@@ -58,3 +58,5 @@ docker login
 ```
 
 You will have to provide your Docker Hub username and password.
+
+After the installation of Docker, if you want to use the automatic deployment feature provided by the Kubernetes integration, you have to [setup a Kubernetes cluster](kubernetes-setup) or just [add your machines](kubernetes-add) to an already existing one.
