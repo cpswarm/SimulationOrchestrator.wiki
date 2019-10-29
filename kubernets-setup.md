@@ -5,6 +5,7 @@ The complete Kubernetes documentation can be found [here](https://kubernetes.io/
 ## Requirement
 
 - A container runtime (like Docker) installed on each machine. If you don't have it, follow this [guide](docker) to install it.
+- 
 
 ## Master installation
 
