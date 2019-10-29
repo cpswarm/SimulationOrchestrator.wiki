@@ -2,10 +2,10 @@ The complete Kubernetes documentation can be found [here](https://kubernetes.io/
 
 # How to setup a kubernetes cluster on multiple machines 
 
-## Requirement
+## Requirements
 
 - A container runtime (like Docker) installed on each machine. If you don't have it, follow this [guide](docker) to install it.
-- 
+- To use the docker images pre-built for the CPSwarm project, you need a (free) DockerHub account, (if you don't have it, please visit [https:/hub.docker.com/signup](https://hub.docker.com/signup), to create it) and you need to send your Docker ID to davide.conzon@linksfoundation.com so it can be added to the CPSwarm organisation.
 
 ## Master installation
 
