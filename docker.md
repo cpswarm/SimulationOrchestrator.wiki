@@ -1,6 +1,9 @@
 # How to install Docker on Linux
 
-### Install Docker Engine
+## Requirement
+- To use the docker images pre-built for the CPSwarm project, you need a (free) DockerHub account, (if you don't have it, please visit https:/hub.docker.com/signup, to create it) and you need to send your Docker ID to davide.conzon@linksfoundation.com so it can be added to the CPSwarm organisation.
+
+## Install Docker Engine
 
 As it may already available, test to see if Docker is installed on your system:
 
@@ -22,7 +25,7 @@ docker info
 
 If you do not have Docker installed, follow the guide [Get Docker Engine - Community for Ubunt](https://docs.docker.com/install/linux/docker-ce/ubuntu)
 
-### Test Docker Engine 
+## Test Docker Engine 
 
 ``` bash
 sudo docker run hello-world
@@ -48,7 +51,7 @@ Test Docker Engine again without sudo
 docker run hello-world
 ```
 
-Log Docker in to Docker Hub
+If you want to use the CPSwarm pre-built images, log Docker in to Docker Hub
 
 ``` bash
 docker login
