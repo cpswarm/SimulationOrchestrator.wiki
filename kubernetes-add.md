@@ -2,7 +2,7 @@
 
 After have created a Kubernetes cluster (see [here](kubernets-setup)), you can add a machine to the cluster in this way:
 
-## Requirement
+## Requirements
 
 - A container runtime (like Docker) installed on each machine. If you don't have it, follow this [guide](docker) to install it.
 - To use the docker images pre-built for the CPSwarm project, you need a (free) DockerHub account, (if you don't have it, please visit https:/hub.docker.com/signup, to create it) and you need to send your Docker ID to davide.conzon@linksfoundation.com so it can be added to the CPSwarm organisation.
