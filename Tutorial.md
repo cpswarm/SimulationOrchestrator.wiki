@@ -41,7 +41,7 @@ Use this tag to set username to be used to connect to the XMPP Server
 Use this tag to set the password to be used by the manager to connect (it is a temporary solution).
 
 ``` xml
-  	<optimizationUser>frevo</optimizationUser>   
+  <optimizationUser>frevo</optimizationUser>   
 ```
 Use this tag to set the JID used by the Optimization Tool.
  
@@ -49,11 +49,6 @@ Use this tag to set the JID used by the Optimization Tool.
   <monitoring>true</monitoring> 
 ```
 Use this tag to set enable/disable the monitoring of the optimization process, done through MQTT. If it set to true, the manager will publish a new event, each time the one simulation is concluded.
-
-``` xml
-  <mqttBroker>tcp://123.123.123.123:1883</mqttBroker> 
-```
-Use this tag to set MQTT broker leveraged to publish the monitoring events if monitoring is set to true. 
 
 ``` xml
   <configEnabled>true</configEnabled> 
@@ -113,7 +108,7 @@ In the Docker file, set the command to run as
 
 ```
 ENTRYPOINT ["java", "-jar", "/home/target/it.ismb.pert.cpswarm.simulation.orchestrator-1.0.0-jar-with-dependencies.jar"]
-CMD ["--id", "emergency_exit", "--dim", "2d", "--max", "8", "--opt", "--src", "/home/Desktop/cpswarm/", "--target", "/home/Desktop/cpswarm/optimized/", "--conf", "/home/Desktop/conf/"]
+CMD ["--id", "emergency_exit", "--dim", "2d", "--max", "8", "--opt", "--src", "/home/Desktop/cpswarm/", "--target", "/home/Desktop/optimized/", "--conf", "/home/Desktop/conf/"]
 ```
 
 In this way, it will be possible to pass to the SOO all the required parameters
