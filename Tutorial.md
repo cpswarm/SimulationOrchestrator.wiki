@@ -70,6 +70,16 @@ Use this tag to indicate the path of the Optimization Tool executable, to launch
 ```
 Use this tag to indicate the password of the Optimization Tool, needed if LocalOptimization=true (it is a temporary solution). 
 
+``` xml
+  <localSimulationManager>false</localSimulationManager>
+```
+Use this tag to indicate if the  Simulation Manager has to be launched locally by the SOO (true) or not (false).
+
+``` xml
+  <simulationManagerPath>/home/Desktop/stageManager.jar</simulationManagerPath>
+```
+Use this tag to indicate the path of the simulation manager executable, to launch it if localSimulationManager=true
+
 Then, you can proceed to modify the Optimization Tool configuration file (if needed), open the file Then you can open the src/main/resources/frevoConfiguration.json file and configure it. Particularly, here you have to configure:
 
 ``` json
