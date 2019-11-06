@@ -36,20 +36,15 @@ Use this tag to set the name of the XMPP server that you want to use.
 Use this tag to set username to be used to connect to the XMPP Server
 
 ``` xml
-  <serverPassword>server</serverPassword> 
+  <serverPassword>orchestrator</serverPassword> 
 ```
-Use this tag to set the password to be used by the manager to connect (it is a temporary solution).
+Use this tag to set the password to be used by the orchestrator to connect (it is a temporary solution).
 
 ``` xml
   <optimizationUser>frevo</optimizationUser>   
 ```
 Use this tag to set the JID used by the Optimization Tool.
  
-``` xml
-  <monitoring>true</monitoring> 
-```
-Use this tag to set enable/disable the monitoring of the optimization process, done through MQTT. If it set to true, the manager will publish a new event, each time the one simulation is concluded.
-
 ``` xml
   <configEnabled>true</configEnabled> 
 ```
