@@ -47,7 +47,17 @@ Now the kebernetes master is successfully installed. Then these instructions are
 ``` bash
 sudo sysctl net.bridge.bridge-nf-call-iptables=1
 kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/bc79dd1505b0c8681ece4de4c0d86c5cd2643275/Documentation/kube-flannel.yml
+```
+
+for kubeadm < version 1.16
+``` bash
 kubectl apply --filename https://git.io/weave-kube-1.6
+```
+
+from kubeadm version 1.16
+
+``` bash
+kubectl apply --filename https://raw.githubusercontent.com/weaveworks/weave/master/prog/weave-kube/weave-daemonset-k8s-1.9.yaml
 ```
 
 If you want to allow to install the pods also in the master
