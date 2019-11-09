@@ -15,7 +15,7 @@ as sudo
 
 currently the dashboard is not supported in kubernetes version 1.16, if you want to use the dashboard install the previous kubernetes version, with these instructions:
 ``` bash
-apt-mark unhold kubelet && apt-get update && apt-get install -y kubelet=1.15.5-00 && sudo apt-mark hold kubelet
+apt-mark unhold kubelet && apt-get update && apt-get install -y kubelet=1.15.5-00 && apt-mark hold kubelet
 apt-mark unhold kubectl && apt-get install -y kubectl=1.15.5-00 && apt-mark hold kubectl
 apt-mark unhold kubeadm && apt-get update && apt-get install -y kubeadm=1.15.5-00 && apt-mark hold kubeadm
 ```
