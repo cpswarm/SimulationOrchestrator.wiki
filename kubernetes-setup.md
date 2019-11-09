@@ -153,6 +153,48 @@ Then the dashboad becomes available browsing to ip:port.
 
 ### Follow this [guide](https://medium.com/@kanrangsan/creating-admin-user-to-access-kubernetes-dashboard-723d6c9764e4) to create the user to access the dashboard
 
+
+#### Create Admin Service Account
+
+Create below snippet code to dashboard-adminuser.ymland run the kubectl apply command
+
+``` bash
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: admin-user
+  namespace: kube-system
+```
+``` bash
+$ kubectl apply -f dashboard-adminuser.yml 
+serviceaccount/admin-user created
+```
+
+#### Create ClusterRoleBinding
+
+In most case, the cluster-admin role should be already exist in the cluster. We can use it and create only ClusterRoleBinding. Copy below code to admin-role-binding.ymlfile and run kubectl apply command.
+
+``` bash
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: admin-user
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+- kind: ServiceAccount
+  name: admin-user
+  namespace: kube-system
+```
+
+``` bash
+$ kubectl apply -f admin-role-binding.yml
+clusterrolebinding.rbac.authorization.k8s.io/admin-user created
+``` 
+
+
 ### To access the dashboard you need the token that can be obtained with:
 
 ``` bash
