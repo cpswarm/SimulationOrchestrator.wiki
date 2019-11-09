@@ -151,7 +151,7 @@ kubernetes-dashboard   NodePort    ...              <none>        443:32641/TCP 
 
 Then the dashboad becomes available browsing to ip:port.
 
-### Follow this [guide](https://github.com/kubernetes/dashboard/wiki/Creating-sample-user) to create the user to access the dashboard
+### Follow this [guide](https://medium.com/@kanrangsan/creating-admin-user-to-access-kubernetes-dashboard-723d6c9764e4) to create the user to access the dashboard
 
 ### To access the dashboard you need the token that can be obtained with:
 
