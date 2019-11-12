@@ -97,25 +97,4 @@ Number of generations used for the optimization.
 ```
 Number of candidates tested for each generation during the optimization.
 
-Now that you have configured it, you can create the docker instance, running this command:
-
-``` bash
-docker build . --tag soo 
-```
-
-Then you have to create the docker container to run the SOO, with also the certificate to be used (for an example of this bundle, see: soo-runner):
-
-``` bash
-FROM soo:latest 
-```
-
-In the Docker file, set the command to run as
-
-```
-ENTRYPOINT ["java", "-jar", "/home/target/it.ismb.pert.cpswarm.simulation.orchestrator-1.0.0-jar-with-dependencies.jar"]
-CMD ["--id", "emergency_exit", "--dim", "2d", "--max", "8", "--opt", "--src", "/home/Desktop/cpswarm/", "--target", "/home/Desktop/optimized/", "--conf", "/home/Desktop/conf/"]
-```
-
-In this way, it will be possible to pass to the SOO all the required parameters
-
-The docker container then will be launchable using the [CPSwarm Launcher](https://github.com/cpswarm/Launcher)
+The SOO can be launched from [CPSwarm Launcher](https://github.com/cpswarm/Launcher).
