@@ -34,3 +34,35 @@ This test is used to verify:
 - The possibility to use the Kubernetes  client embedded in the SOO to connect to a Kubernetes Master. Indeed, the SOO can also be used to automatically deploy the needed Simulation Managers in a Kubernetes cluster, to do this, it must be able to successfully connect to the Master node of an already existing Kubernets cluster.
 
 The test checks that the SOO is able to connect to a master node and that the client can send a command to query the API.
+
+### Test create ROS package
+
+This test is used to verify:
+- that the SOO is able to generate the simulation ROS package to be used to run the simulation in one of the supported simulators
+
+The test checks that the package is actually created at the end of the process.
+
+
+### Test create ROS package with existing directory
+
+This test is used to verify:
+- that the SOO is able to generate the simulation ROS package updating one package already generated
+
+The test checks that the package is actually updated at the end of the process.
+
+
+### Test generate 
+
+This test is used to verify:
+- that the SOO is able to generate the code to be inserted in the simulation package
+
+The test checks that the code is actually generated at the end of the process.
+
+
+### Test validate generated files
+
+This test is used to verify:
+- that the SOO is able to generate the code to be inserted in the simulation package
+- that the code generated is valid
+
+The test checks that the code generated is valid code to be used in the simulation package.
