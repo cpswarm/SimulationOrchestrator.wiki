@@ -10,7 +10,7 @@ usage: java -jar soo.jar
  -g,--gui            GUI to be used or not for the simulation
  -gc,--gen <arg>     Indicates the generation count
  -i,--id <arg>       Task ID
- -M,--mode <arg>     Running mode for the SOO [d, r, rd]
+ -M,--mode <arg>     Running mode for the SOO [g, d, r, dr]
  -m,--max <arg>      Maximum number of agents required for simulation
  -o,--opt            Indicates if the optimization is required or not
  -p,--params <arg>   Parameters to be passed to the simulator
