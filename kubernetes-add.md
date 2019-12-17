@@ -45,7 +45,7 @@ apt-mark unhold kubectl && apt-get install -y kubectl=1.15.5-00 && apt-mark hold
 apt-mark unhold kubeadm && apt-get install -y kubeadm=1.15.5-00 && apt-mark hold kubeadm
 ```
 
-instead to install the latest version
+instead, to install the latest version, run:
 
 ``` bash
 apt-get install -y --allow-change-held-packages kubelet kubeadm kubectl 
@@ -60,7 +60,7 @@ Then to join the cluster you need to run the command (which starts with `kubeadm
 sudo kubeadm token create --print-join-command
 ```
 
-If after executing the "kubeadm join ..." instruction, you receive a warning about the detected cgroupf driver is "cgroupfs", but the recommended driver is "systemd", you can open the file:
+If after executing the `kubeadm join ...` instruction, you receive a warning about the detected cgroupf driver is `cgroupfs`, but the recommended driver is `systemd`, you can open the file:
 
 ``` bash
 /var/lib/kubelet/kubeadm-flags.env
