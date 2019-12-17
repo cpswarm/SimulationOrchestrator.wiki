@@ -51,7 +51,12 @@ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
-Now the Kubernetes master is successfully installed. Then the following instructions are for pod-to-pod network (using flannel among the ones available)
+Now the Kubernetes master is successfully installed. To make other machines join the cluster, run following command to generate the join command (starting with `sudo kubeadm join ...`), which needs to be executed on the node machine:
+```bash
+sudo kubeadm token create --print-join-command
+```
+
+Then the following instructions are for pod-to-pod network (using flannel among the ones available)
 
 ``` bash
 sudo sysctl net.bridge.bridge-nf-call-iptables=1
