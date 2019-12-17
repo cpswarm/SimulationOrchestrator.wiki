@@ -53,13 +53,13 @@ apt-mark hold kubelet kubeadm kubectl
 
 then to work as a user (please run `exit`, to exit from root mode)
 
-Then to join the cluster you need to run the command (which starts with `kubeadm join`) that you can obtain by running the following instruction on the Master node:
+Then to join the cluster you need to run the command (which starts with `sudo kubeadm join`) that you can obtain by running the following instruction on the Master node:
 
 ``` bash
 sudo kubeadm token create --print-join-command
 ```
 
-If after executing the `kubeadm join ...` instruction, you receive a warning about the detected cgroupf driver is `cgroupfs`, but the recommended driver is `systemd`, you can open the file:
+If after executing the `sudo kubeadm join ...` instruction, you receive a warning about the detected cgroupf driver is `cgroupfs`, but the recommended driver is `systemd`, you can open the file:
 
 ``` bash
 /var/lib/kubelet/kubeadm-flags.env
