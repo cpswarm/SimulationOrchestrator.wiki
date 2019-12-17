@@ -16,7 +16,7 @@ swapoff -a
 ```
 (kubernetes to work properly requires the swap turned off, you can do this running this command every time you start the node or you can make it permanent modifying the file and to make that change permanent, edit `/etc/fstab` file and remove or comment-out the swap entry).
 
-Then if you are joining an existing cluster and you have already an installation of Kubernetes done on your PC, you need to run:
+Then if you are joining an existing cluster and you have already an installation of Kubernetes done on your PC, you need to run the following commands to uninstall them:
 
 ``` bash
 kubeadm reset
@@ -78,7 +78,7 @@ with
 KUBELET_KUBEADM_ARGS="--cgroup-driver=systemd
 ``` 
 
-and then run
+and then run:
 
 ``` bash
 systemctl daemon-reload
