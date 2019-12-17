@@ -1,6 +1,6 @@
 The complete Kubernetes documentation can be found [here](https://kubernetes.io/docs/home/?path=users&persona=app-developer&level=foundational).
 
-# How to setup a kubernetes cluster on multiple machines 
+# How to setup a kubernetes cluster on multiple machines in Ubuntu 16.04
 
 ## Requirements
 
@@ -11,16 +11,16 @@ The complete Kubernetes documentation can be found [here](https://kubernetes.io/
 
 Working on the machine where you want to install the Master of the cluster:
 
-as sudo
+as root (after running `sudo su`)
 
-currently the dashboard is not supported in kubernetes version 1.16, if you want to use the dashboard install the previous kubernetes version, with these instructions:
+currently the dashboard is not supported in kubernetes version 1.16, if you want to use the dashboard, please install the previous kubernetes version, with these instructions:
 ``` bash
 apt-mark unhold kubelet && apt-get update && apt-get install -y kubelet=1.15.5-00 && apt-mark hold kubelet
 apt-mark unhold kubectl && apt-get install -y kubectl=1.15.5-00 && apt-mark hold kubectl
 apt-mark unhold kubeadm && apt-get update && apt-get install -y kubeadm=1.15.5-00 && apt-mark hold kubeadm
 ```
 
-instead to install the last version
+instead, to install the last version, run:
 
 ``` bash
 apt-get update && apt-get install -y apt-transport-https curl
@@ -33,13 +33,12 @@ apt-get install -y --allow-change-held-packages kubelet kubeadm kubectl
 apt-mark hold kubelet kubeadm kubectl
 ```
 
-then as user
+then to work as a user (please run `exit`, to exit from root mode), run:
 
 ``` bash
 sudo swapoff -a 
 ```
-(kubernetes to work properly requires the swap turned off, you can do this running this command everytime you start the node or you can make it permanent modifyig the file and to make that change permanent, edit /etc/fstab and remove or comment-out the swap entry).
-
+(Kubernetes to work properly requires the swap turned off, you can do this by running this command every time you start the node or you can make it permanent modifying the file and to make that change permanent, edit `/etc/fstab` and remove or comment-out the swap entry).
 
 ``` bash
 sudo kubeadm init --pod-network-cidr=10.244.0.0/16 --apiserver-advertise-address=<YOUR_IP_ADDRESS>
@@ -51,25 +50,25 @@ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
-Now the kebernetes master is successfully installed. Then these instructions are for pod-to-pod network (using flannel among the ones available)
+Now the Kubernetes master is successfully installed. Then the following instructions are for pod-to-pod network (using flannel among the ones available)
 
 ``` bash
 sudo sysctl net.bridge.bridge-nf-call-iptables=1
 kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/bc79dd1505b0c8681ece4de4c0d86c5cd2643275/Documentation/kube-flannel.yml
 ```
 
-for kubeadm < version 1.16
+for kubeadm < version 1.16, run:
 ``` bash
 kubectl apply --filename https://git.io/weave-kube-1.6
 ```
 
-from kubeadm version 1.16
+from kubeadm version 1.16, run:
 
 ``` bash
 kubectl apply --filename https://raw.githubusercontent.com/weaveworks/weave/master/prog/weave-kube/weave-daemonset-k8s-1.9.yaml
 ```
 
-If you want to allow to install the pods also in the master
+If you want to allow to install the pods also in the master, run:
 
 ``` bash
 kubectl taint nodes --all node-role.kubernetes.io/master-
@@ -81,7 +80,7 @@ Check if the node is ready, using
 kubectl get nodes
 ```
 
-if then node is Not Ready, try to use
+if then node is Not Ready, try to use:
 
 ``` bash
 kubectl describe node <node-name>
@@ -92,7 +91,7 @@ and check if there is some taint on the node, in case of DiskPressure, you can t
 ``` bash
 journalctl --vacuum-time=10d
 ```
-where 10d is the number of days of logs that you want to mantain
+where 10d is the number of days of logs that you want to maintain
 
 ## Dashboard
 
@@ -105,7 +104,7 @@ kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v1.10.1/
 
 ### To install dashboard with external access (from [guide](https://joshh.info/2018/kubernetes-dashboard-https-nodeport/))
 
-Create self signed certificate
+Create self-signed certificate
 
 ``` bash
 mkdir $HOME/certs
