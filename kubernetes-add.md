@@ -9,14 +9,14 @@ After have created a Kubernetes cluster (see [here](kubernets-setup)), you can a
 
 ## Instructions
 
-as root (after run sudo su)
+as root (after running `sudo su`)
 
 ``` bash
 swapoff -a
 ```
 (kubernetes to work properly requires the swap turned off, you can do this running this command every time you start the node or you can make it permanent modifying the file and to make that change permanent, edit /etc/fstab file and remove or comment-out the swap entry).
 
-Then if you are joining a new cluster and you have already an installion of Kubernetes done on your PC, you need to run:
+Then if you are joining a new cluster and you have already an installation of Kubernetes done on your PC, you need to run:
 
 ``` bash
 kubeadm reset
@@ -26,7 +26,7 @@ rm -rf /opt/cni/bin/*
 apt-get autoremove -y
 ```
 
-Then you can start the installation, running these commands
+Then you can restart the installation, running these commands:
 
 ``` bash
 apt-get update && apt-get install -y apt-transport-https curl
@@ -52,21 +52,21 @@ apt-get install -y --allow-change-held-packages kubelet kubeadm kubectl
 apt-mark hold kubelet kubeadm kubectl
 ```
 
-then as user (run exit, to exit from root)
+then to work as a user (please run `exit`, to exit from root mode)
 
-Then to join the cluster you need to run the command (starting with `kubeadm join`) that you can obtain by running the following instruction on the Master node
+Then to join the cluster you need to run the command (which starts with `kubeadm join`) that you can obtain by running the following instruction on the Master node:
 
 ``` bash
 sudo kubeadm token create --print-join-command
 ```
 
-If executing the "kubeadm join" instruction, you receive a warning about the detected cgroupf driver is "cgroupfs", but the recommended driver is "systemd", you can open the file:
+If after executing the "kubeadm join ..." instruction, you receive a warning about the detected cgroupf driver is "cgroupfs", but the recommended driver is "systemd", you can open the file:
 
 ``` bash
 /var/lib/kubelet/kubeadm-flags.env
 ```
 
-and replace
+to replace
 
 ``` bash
 KUBELET_KUBEADM_ARGS="--cgroup-driver=cgroupf
