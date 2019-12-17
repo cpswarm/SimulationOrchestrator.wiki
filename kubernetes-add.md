@@ -36,7 +36,7 @@ EOF
 apt-get update
 ```
 
-currently the dashboard is not supported in kubernetes version 1.16, if you want to use the dashboard install the previous kubernetes version, with these instructions:
+currently the dashboard is not supported in kubernetes version 1.16, if you want to use the dashboard, please install the previous kubernetes version, with these instructions:
 
 ``` bash
 apt-mark unhold kubelet && apt-get update && apt-get install -y kubelet=1.15.5-00 && apt-mark hold kubelet
@@ -53,13 +53,13 @@ apt-mark hold kubelet kubeadm kubectl
 
 then to work as a user (please run `exit`, to exit from root mode)
 
-Then to join the cluster you need to run the command (which starts with `sudo kubeadm join`) that you can obtain by running the following instruction on the Master node:
+Then to join an existing cluster, you need to ask for the command (which starts with `sudo kubeadm join ...`) from the person who obtained by running the following instruction when creating the Kubernetes cluster:
 
 ``` bash
 sudo kubeadm token create --print-join-command
 ```
 
-If after executing the `sudo kubeadm join ...` instruction, you receive a warning about the detected cgroupf driver is `cgroupfs`, but the recommended driver is `systemd`, you can open the file:
+If after executing the `sudo kubeadm join ...` instruction, you receive a warning about the detected cgroupf driver is `cgroupfs`, but the recommended driver is `systemd`, to remove the warning, you can open the file:
 
 ``` bash
 /var/lib/kubelet/kubeadm-flags.env
