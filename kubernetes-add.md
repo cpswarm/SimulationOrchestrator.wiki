@@ -23,7 +23,7 @@ This is used to turn of swapping, which is a pre-requisite of Kubernetes to work
 removing any reference to swap.
 
 
-Then if you are joining a new cluster and you have already an installion of Kubernetes done on yout PC:
+Then if you are joining a new cluster and you have already an installion of Kubernetes done on your PC, you need to run:
 
 ``` bash
 kubeadm reset
