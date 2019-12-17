@@ -60,7 +60,7 @@ Then to join the cluster you need to run the command that you can obtain running
 sudo kubeadm token create --print-join-command
 ```
 
-If executing this instruction you recceive a warning about the cfgroup driver, you can open
+If executing the "kubeadm join" instruction you recceive a warning about the cfgroup driver, you can open
 
 ``` bash
 /var/lib/kubelet/kubeadm-flags.env
@@ -84,5 +84,3 @@ and then run
 systemctl daemon-reload
 systemctl restart kubelet
 ``` 
-
-
