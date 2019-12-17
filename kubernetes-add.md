@@ -14,14 +14,7 @@ as root (after run sudo su)
 ``` bash
 swapoff -a
 ```
-This is used to turn of swapping, which is a pre-requisite of Kubernetes to work. If done in this way, this instruction has to be run at every restart of the machine. To make it permanent, you need to modify 
-
-``` bash
-/etc/fstab 
-```
-
-removing any reference to swap.
-
+(kubernetes to work properly requires the swap turned off, you can do this running this command everytime you start the node or you can make it permanent modifyig the file and to make that change permanent, edit /etc/fstab and remove or comment-out the swap entry).
 
 Then if you are joining a new cluster and you have already an installion of Kubernetes done on your PC, you need to run:
 
@@ -60,9 +53,6 @@ apt-mark hold kubelet kubeadm kubectl
 ```
 
 then as user (run exit, to exit from root)
-
-
-(kubernetes to work properly requires the swap turned off, you can do this running this command everytime you start the node or you can make it permanent modifyig the file and to make that change permanent, edit /etc/fstab and remove or comment-out the swap entry).
 
 Then to join the cluster you need to run the command that you can obtain running on Master node
 
