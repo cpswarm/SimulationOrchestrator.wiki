@@ -22,7 +22,7 @@ Then if you are joining an existing cluster and you have already an installation
 kubeadm reset
 apt-get purge kubeadm kubectl kubelet kubernetes-cni kube*
 rm -rf /opt/cni/bin/*
-apt-get autoremove -y
+apt-get autoremove
 ```
 
 Then you can restart the installation, running these commands:
