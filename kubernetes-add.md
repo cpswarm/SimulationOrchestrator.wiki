@@ -14,7 +14,7 @@ as root (after run sudo su)
 ``` bash
 swapoff -a
 ```
-(kubernetes to work properly requires the swap turned off, you can do this running this command everytime you start the node or you can make it permanent modifyig the file and to make that change permanent, edit /etc/fstab and remove or comment-out the swap entry).
+(kubernetes to work properly requires the swap turned off, you can do this running this command every time you start the node or you can make it permanent modifying the file and to make that change permanent, edit /etc/fstab file and remove or comment-out the swap entry).
 
 Then if you are joining a new cluster and you have already an installion of Kubernetes done on your PC, you need to run:
 
@@ -54,13 +54,13 @@ apt-mark hold kubelet kubeadm kubectl
 
 then as user (run exit, to exit from root)
 
-Then to join the cluster you need to run the command that you can obtain running on Master node
+Then to join the cluster you need to run the command (starting with `kubeadm join`) that you can obtain by running the following instruction on the Master node
 
 ``` bash
 sudo kubeadm token create --print-join-command
 ```
 
-If executing the "kubeadm join" instruction you recceive a warning about the cgroupf driver, you can open
+If executing the "kubeadm join" instruction, you receive a warning about the detected cgroupf driver is "cgroupfs", but the recommended driver is "systemd", you can open the file:
 
 ``` bash
 /var/lib/kubelet/kubeadm-flags.env
