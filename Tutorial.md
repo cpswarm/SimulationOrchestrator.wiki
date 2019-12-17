@@ -2,7 +2,6 @@
 
 This tutorial assumes that:
 - You have installed on your machine or in the cloud one instance of an XMPP server. This software has been tested with [Openfire](https://www.igniterealtime.org/projects/openfire/) and [Tigase](https://tigase.net/). For a complete list of available XMPP servers see [here](https://xmpp.org/software/servers.html). 
-- You have docker running on your machine.
 - For the deployment of the Simulators, you have access to a [Kubernetes](https://kubernetes.io/) cluster and you have setup the KUBECONFIG environment variable to the path of a valid Kubernetes config file).
 - The SOO is launched using [CPSwarm Launcher](https://github.com/cpswarm/launcher).
 
@@ -80,21 +79,12 @@ Use this tag to indicate if the  Simulation Manager has to be launched locally b
 ```
 Use this tag to indicate the path of the simulation manager executable, to launch it if localSimulationManager=true
 
-Then, you can proceed to modify the Optimization Tool configuration file (if needed), open the file Then you can open the src/main/resources/frevoConfiguration.json file and configure it. Particularly, here you have to configure:
+Then, you can proceed to modify the Optimization Tool configuration file (if needed). You can open the src/main/resources/frevoConfiguration.json file and configure it. Please consider that the timeout, candidate count, generation count and list of parameters to be optimized are set dynamically for each optimization through the Launcher and the file passed by the Modelling Tool. So you need to modify only the other settings (please, modify them only if you know what you are doing).
 
-``` json
- simulationTimeoutSeconds 
+After changed the settings you can compile the the SOO with 
 ```
-Timeout after which the simulation is considered as failed. 
-
-``` json
- generationCount
+mvn install
 ```
-Number of generations used for the optimization.
+in the root of your repository.
 
-``` json
- candidateCount 
-```
-Number of candidates tested for each generation during the optimization.
-
-The SOO can be launched from [CPSwarm Launcher](https://github.com/cpswarm/Launcher).
+This will generate the executable jar in the target folder of the repository that can be run from [CPSwarm Launcher](https://github.com/cpswarm/Launcher).
