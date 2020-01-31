@@ -92,3 +92,8 @@ When executing the `sudo kubeadm join ...` instruction, in case that you get an 
 sudo kubeadm reset
 sudo kubeadm join [api-server-endpoint] [--token] [--discovery-token-ca-cert-hash] --ignore-preflight-errors=Swap
 ``` 
+To join the cluster after restarting the machine, Please run:
+
+``` bash
+sudo swapoff -a
+```
