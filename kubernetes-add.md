@@ -83,3 +83,12 @@ and then run:
 systemctl daemon-reload
 systemctl restart kubelet
 ``` 
+
+## Troubleshooting
+
+When executing the `sudo kubeadm join ...` instruction, in case that you get an error saying that kubeadm join failed because it can not run with swap on, then following the steps:
+
+``` bash
+sudo kubeadm reset
+sudo kubeadm join [api-server-endpoint] [--token] [--discovery-token-ca-cert-hash] --ignore-preflight-errors=Swap
+``` 
