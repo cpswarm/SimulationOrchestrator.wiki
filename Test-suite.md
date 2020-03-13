@@ -38,13 +38,21 @@ This test is used to verify:
 
 The test checks that the SOO is able to connect to a master node and that the client can send a command to query the API.
 
-### Test run optimization
+### Test add a new SimulationManager
 
  - All Tests included in above `Test run optimization` with only one Dummy Simulation Manager available at the beginning of the optimization
 
  - The ability for SOO to detect a second new Dummy Simulation Manager and configure it to be used also in optimization at runtime
 
  - The ability for Dummy Optimization Tool to make use of a second new Dummy Simulation Manager in the optimization at runtime
+
+### Test Dummy Optimization Tool error recovery
+
+ - All Tests included in above `Test run optimization` with only one available Dummy Simulation Manager
+
+ - The ability for Dummy Optimization Tool to report the errors to SOO during the optimization
+
+ - The ability for SOO to backup the current optimization status and to restart the optimization from the breakpoint at runtime
 
 ### Test create ROS package
 
