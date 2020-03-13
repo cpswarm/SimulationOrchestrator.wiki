@@ -79,11 +79,11 @@ Use this tag to indicate if the  Simulation Manager has to be launched locally b
 ```
 Use this tag to indicate the path of the simulation manager executable, to launch it if localSimulationManager=true
 
-Then, you can proceed to modify the Optimization Tool configuration file (if needed). You can open the src/main/resources/frevoConfiguration.json file and configure it. Please consider that the timeout, candidate count, generation count and list of parameters to be optimized are set dynamically for each optimization through the Launcher and the file passed by the Modelling Tool. So you need to modify only the other settings (please, modify them only if you know what you are doing).
+Then, you can proceed to modify the Optimization Tool configuration file (if needed). You can open the src/main/resources/frevoConfiguration.json file and configure it. Please consider that the simulation timeout, candidate count, generation count and list of parameters to be optimized are set dynamically for each optimization through the Launcher and the parameters.json file passed by the Modelling Tool from the configuration folder. So you need to modify only the other settings (please, modify them only if you know what you are doing).
 
-After changed the settings you can compile the the SOO with 
+After changing the settings you can compile the SOO with 
 ```
-mvn install
+mvn clean install -DskipTests
 ```
 in the root of your repository.
 
