@@ -17,6 +17,7 @@ These are the values in the file
    <username>orchestrator</username> <!-- username to be used to connect to the XMPP Server -->
    <serverPassword>orchestrator</serverPassword> <!--  password to be used from the orchestator to connect to the XMPP server (temporary solution) -->
    <optimizationUser>frevo</optimizationUser> <!--  XMPP username of the Optimization Tool  --> 
+   <recovery>true</recovery> <!--  indication if the monitoring GUI has to be used or not  -->
    <configEnabled>true</configEnabled> <!-- Indication if the configuration of the simulators has to be done or not -->
    <startingTimeout>30000</startingTimeout> <!-- Time used to wait new Simulation Managers -->
    <localOptimization>false</localOptimization> <!-- Indicates if the  Optimization Tool has to be launched by the Orchestrator -->
