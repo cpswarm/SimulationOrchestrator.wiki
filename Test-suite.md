@@ -4,7 +4,7 @@
 
 This test is used to verify:
  - The creation of the XMPP client of the SOO on the XMPP server 
- - The creation of the XMPP client of the Dummy Simulation Manager used for test 
+ - The creation of the XMPP client of the Dummy Simulation Manager used for the test 
  - The creation of the rosters of the two components used to receive the presences
 
 The test checks that the manager has been successfully added to the roster of the SOO after been created
@@ -14,17 +14,20 @@ The test checks that the manager has been successfully added to the roster of th
 This test is used to verify:
  - The start of the SOO with a set of requirements for the simulation to be run (dimensions, number of agents)
  - The ability to match the requirements with the features provided by the Dummy Simulation Manager
- - The ability to select the Simulation Manager and to send the Run Simulation message
+ - The ability to select the Simulation Manager and to send the RunSimulation message
 
-The test checks that the Dummy Manager receives the correct XMPP message
+The test checks that the Dummy Manager receives the correct XMPP message and reply with the SimulationResult message
 
 ### Test run optimization
 
 This test is used to verify:
  - The start of the SOO with a set of requirements for the simulation to be run (dimensions, number of agents) and the request to do optimization.
  - The ability to match the requirements with the features provided by the Dummy Simulation Manager
- - The ability to send a Start Optimization message to the Dummy Optimization Tool
- - The ability to receive correctly the result of the optimization, when it is finished
+ - The creation of the XMPP client of the Dummy Optimization Tool used for the test
+ - The ability to test if the SOO can transfer the configuration files(e.g. fitness script) and configure the Simulation Manager as an available one to be recognized by Dummy Optimization Tool
+ - The ability to send a StartOptimization message to the Dummy Optimization Tool
+ - The interaction between the SOO, Optimization Tool and Simulation Manager during the optimization
+ - The ability for SOO to receive correctly the result of the optimization, when it is finished
 
 The test checks that the optimization is correctly finished
 
