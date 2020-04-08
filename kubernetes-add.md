@@ -89,6 +89,10 @@ and then run:
 systemctl daemon-reload
 systemctl restart kubelet
 ``` 
+To check kubelet's log, run:
+``` bash
+sudo journalctl -xeu kubelet
+```
 ## Restart Kubelet
 ``` bash
 sudo service kubelet restart
