@@ -99,6 +99,15 @@ journalctl --vacuum-time=10d
 ```
 where 10d is the number of days of logs that you want to maintain
 
+To get all units installed in the cluster, including Pod, Service, Deployment, replicaset, use
+``` bash
+kubectl get all
+```
+then you can delete one or more of them, use
+``` bash
+kubectl delete <NAME>
+```
+
 ## Dashboard
 
 ### To install dashboard only for localhost
