@@ -59,7 +59,13 @@ Then to join an existing cluster, you need to ask for the command (which starts 
 sudo kubeadm token create --print-join-command
 ```
 
-If after executing the `sudo kubeadm join ...` instruction, you receive a warning about the detected cgroupf driver is `cgroupfs`, but the recommended driver is `systemd`, you can ignore this warning, it's just because the docker's default cgroup driver is `cgroupfs`, and kubelet will align with it by default to avoid problems on different OS. Optionally, to remove the warning, you can open the file:
+If after executing the `sudo kubeadm join ...` instruction, you receive a warning about the detected cgroupf driver is `cgroupfs`, but the recommended driver is `systemd`, you can ignore this warning, it's just because the docker's default cgroup driver is `cgroupfs`, and kubelet will align with it by default to avoid problems on different OS. Optionally, to remove the warning, you can first of all check that your docker has the default cfgroups with the command:
+
+``` bash
+docker info |grep -i cgroup
+```
+
+then, open the file:
 
 ``` bash
 /var/lib/kubelet/kubeadm-flags.env
