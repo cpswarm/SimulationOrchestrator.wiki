@@ -89,15 +89,27 @@ and then run:
 systemctl daemon-reload
 systemctl restart kubelet
 ``` 
-
+## Restart Kubelet
+``` bash
+sudo service kubelet restart
+sudo service kubelet status
+```
 ## Troubleshooting
 
-When executing the `sudo kubeadm join ...` instruction, in case that you get an error saying that kubeadm join failed because it can not run with swap on, then following the steps:
+1. When executing the `sudo kubeadm join ...` instruction, in case that you get an error saying that kubeadm join failed because it can not run with swap on, then following the steps:
 
-``` bash
-sudo kubeadm reset
-sudo kubeadm join [api-server-endpoint] [--token] [--discovery-token-ca-cert-hash] --ignore-preflight-errors=Swap
-``` 
+   ``` bash
+   sudo kubeadm reset
+   sudo kubeadm join [api-server-endpoint] [--token] [--discovery-token-ca-cert-hash] --ignore-preflight- errors=Swap
+   ``` 
+1. If the node doesn't work in case cluster upgraded or the token used to join the cluster has expired, you can generate a new join token on Kubernetes master, then run the following commands on node machine to rejoin:
+
+   ``` bash
+   sudo kubeadm reset
+   sudo swapoff -a
+   sudo kubeadm join [api-server-endpoint] [--token] [--discovery-token-ca-cert-hash] --ignore-preflight-errors=Swap
+   ``` 
+
 To join the cluster after restarting the machine, Please run:
 
 ``` bash
