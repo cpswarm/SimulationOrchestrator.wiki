@@ -80,13 +80,13 @@ If you want to allow to install the pods also in the master, run:
 kubectl taint nodes --all node-role.kubernetes.io/master-
 ```
 
-Check if the node is ready, using 
+Check if the node is ready, and list all nodes in the cluster, using 
 
 ``` bash
 kubectl get nodes
 ```
 
-if then node is Not Ready, try to use:
+if then node is Not Ready, to check node info, try to use:
 
 ``` bash
 kubectl describe node <node-name>
