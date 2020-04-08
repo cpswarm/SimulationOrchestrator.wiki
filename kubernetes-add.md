@@ -93,6 +93,13 @@ To check kubelet's log, run:
 ``` bash
 sudo journalctl -xeu kubelet
 ```
+
+To join the cluster after restarting the machine, Please run:
+
+``` bash
+sudo swapoff -a
+```
+
 ## Restart Kubelet
 ``` bash
 sudo service kubelet restart
@@ -104,18 +111,12 @@ sudo service kubelet status
 
    ``` bash
    sudo kubeadm reset
-   sudo kubeadm join [api-server-endpoint] [--token] [--discovery-token-ca-cert-hash] --ignore-preflight- errors=Swap
+   sudo kubeadm join [api-server-endpoint] [--token] [--discovery-token-ca-cert-hash] --ignore-preflight-errors=Swap
    ``` 
 1. If the node doesn't work in case cluster upgraded or the token used to join the cluster has expired, you can generate a new join token on Kubernetes master, then run the following commands on node machine to rejoin:
 
    ``` bash
    sudo kubeadm reset
    sudo swapoff -a
-   sudo kubeadm join [api-server-endpoint] [--token] [--discovery-token-ca-cert-hash] --ignore-preflight-errors=Swap
+   sudo kubeadm join [api-server-endpoint] [--token] [--discovery-token-ca-cert-hash]
    ``` 
-
-To join the cluster after restarting the machine, Please run:
-
-``` bash
-sudo swapoff -a
-```
