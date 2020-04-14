@@ -36,32 +36,32 @@
                   "name": "DISPLAY",
                   "value": "localhost:99"
                 }
-	      ],
-	      "resources": {
-		"limits": {
-		   "cpu": 7,
-		   "memory": "14Gi"
-		},
-		"requests": {
-		    "cpu": 6,
-		    "memory": "12Gi"
-		}
-	      },
+              ],
+              "resources": {
+                "limits": {
+                   "cpu": 7,
+                   "memory": "14Gi"
+                },
+                "requests": {
+                    "cpu": 6,
+                    "memory": "12Gi"
+                }
+              },
               "imagePullPolicy": "IfNotPresent"
             },
-	    {
-	      "name": "xvfb",
+            {
+              "name": "xvfb",
               "image": "metal3d/xvfb",
-	      "resources": {
+              "resources": {
                 "limits": {
                    "memory": "0.8Gi"
                 },
-		"requests": {
-		   "memory": "600Mi"
-		}
-	      },
+                "requests": {
+                   "memory": "600Mi"
+                }
+              },
               "imagePullPolicy": "IfNotPresent"
-	    }
+            }
           ],
           "nodeSelector": {
             "component": "pert"
