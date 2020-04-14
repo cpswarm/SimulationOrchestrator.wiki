@@ -32,10 +32,10 @@
               "image": "cpswarm/storage-simulation:latest",
               "stdin": "true",
    	      "env": [
-	        {
-		  "name": "DISPLAY",
-		  "value": "localhost:99"
-	        }
+                {
+                  "name": "DISPLAY",
+                  "value": "localhost:99"
+                }
 	      ],
 	      "resources": {
 		"limits": {
