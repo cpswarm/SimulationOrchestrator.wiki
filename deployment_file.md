@@ -2,18 +2,18 @@ Example of deployment file to be used to deploy a Simulation Manager, through th
 
 ```json
 {
-  "deployments": [ #list of images to be deployed
+  "deployments": [
     {
       "metadata": {
-        "name": "storage-manager",  # name of the deployment
+        "name": "storage-manager",  
         "namespace": "default",
         "generation": 1,
-        "labels": { # list of labels to be used
+        "labels": { 
           "k8s-app": "storage-manager"
         }
       },
       "spec": {
-        "replicas": 1,  # number of machines on which this deploymeent has to be done
+        "replicas": 1,  
         "selector": {
           "matchLabels": {
             "k8s-app": "storage-manager"
@@ -28,12 +28,12 @@ Example of deployment file to be used to deploy a Simulation Manager, through th
           }
         },
         "spec": {
-          "containers": [ # list of containers to be deployed
+          "containers": [ 
             {
               "name": "storage-manager",
-              "image": "cpswarm/storage-simulation:latest",   # image to be deployed
-              "stdin": "true", # indicate if the standard input has to be used
-   	      "env": [ # environment variables to be used
+              "image": "cpswarm/storage-simulation:latest",   
+              "stdin": "true", 
+   	      "env": [ 
                 {
                   "name": "DISPLAY",
                   "value": "localhost:99"
