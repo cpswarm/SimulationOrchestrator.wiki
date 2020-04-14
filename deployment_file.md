@@ -1,8 +1,8 @@
 Example of deployment file to be used to deploy a Simulation Manager, through the SOO
 
-```json
+```yaml
 {
-  "deployments": [
+  "deployments": [ # the list of deployments
     {
       "metadata": {
         "name": "storage-manager",  
