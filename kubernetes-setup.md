@@ -80,6 +80,12 @@ If you want to allow to install the pods also in the master, run:
 kubectl taint nodes --all node-role.kubernetes.io/master-
 ```
 
+You can then restore it using
+
+``` bash
+kubectl taint nodes pert-demoenergy-virtus node-role.kubernetes.io/master=:NoSchedule
+```
+
 Check if the node is ready, and list all nodes in the cluster, using 
 
 ``` bash
